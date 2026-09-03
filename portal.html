@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Client Portal | Iconic Research Institute</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="icon" href="/favicon.ico" sizes="any"/>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/manifest.json"/>
+<meta name="theme-color" content="#0B1C3E"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --navy:#0B1C3E;--navy2:#122347;--navy3:#1a2f5a;
+  --gold:#C9A84C;--gold2:#E2C06E;--gold3:#f5e9c8;
+  --cream:#F9F5EE;--white:#fff;
+  --txt:#111827;--muted:#5a6375;
+  --border:rgba(201,168,76,.25);
+  --green:#25D366;--red:#c0574f;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--txt);min-height:100vh}
+a{text-decoration:none;color:inherit}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+
+/* top bar */
+.topbar{background:var(--navy);color:var(--white);padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.topbar .brand{display:flex;align-items:center;gap:.7rem;font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:600}
+.topbar .mono{width:36px;height:36px;border-radius:9px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;font-family:'Cormorant Garamond',serif}
+.topbar a.back{font-size:.82rem;color:var(--gold3);opacity:.8}
+#signOutBtn{background:none;border:1px solid rgba(255,255,255,.25);color:var(--white);padding:.5rem 1rem;border-radius:7px;font-size:.82rem;cursor:pointer;font-family:'DM Sans',sans-serif}
+#signOutBtn:hover{border-color:var(--gold)}
+
+.wrap{max-width:520px;margin:0 auto;padding:3rem 1.5rem}
+.wrap.dash{max-width:760px}
+
+/* ── AUTH SCREENS ── */
+.card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:2.2rem}
+.card h1{font-size:1.9rem;color:var(--navy);margin-bottom:.3rem;font-weight:600}
+.card .sub{color:var(--muted);font-size:.9rem;margin-bottom:1.8rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:.4rem;font-weight:500}
+.fg input{width:100%;padding:.75rem .9rem;border:1px solid #ddd;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.92rem;background:#fcfcfa}
+.fg input:focus{outline:none;border-color:var(--gold)}
+.primary-btn{width:100%;padding:.85rem;background:var(--navy);color:var(--white);border:none;border-radius:8px;font-size:.92rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.primary-btn:hover{background:var(--navy2)}
+.primary-btn:disabled{opacity:.6;cursor:not-allowed}
+.switch-mode{text-align:center;margin-top:1.3rem;font-size:.85rem;color:var(--muted)}
+.switch-mode a{color:var(--gold);font-weight:600}
+.msg{font-size:.82rem;padding:.7rem .9rem;border-radius:7px;margin-bottom:1.1rem}
+.msg.err{background:#fbeceb;color:var(--red)}
+.msg.ok{background:#eaf7ee;color:#2b8a4a}
+
+/* ── DASHBOARD ── */
+.dash-head{margin-bottom:2rem}
+.dash-head h1{font-size:2rem;color:var(--navy);font-weight:600}
+.dash-head p{color:var(--muted);font-size:.9rem;margin-top:.3rem}
+
+.empty-state{background:var(--white);border:1px dashed var(--border);border-radius:14px;padding:3rem 2rem;text-align:center}
+.empty-state .icon{font-size:2.2rem;margin-bottom:.8rem}
+.empty-state h3{color:var(--navy);font-size:1.3rem;margin-bottom:.5rem;font-weight:600}
+.empty-state p{color:var(--muted);font-size:.88rem;max-width:340px;margin:0 auto 1.3rem}
+
+.order-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;margin-bottom:1rem}
+.order-top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem}
+.order-top h3{font-size:1.15rem;color:var(--navy);font-weight:600}
+.order-top .oref{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+.badge{font-size:.72rem;font-weight:600;padding:.3rem .7rem;border-radius:20px;white-space:nowrap}
+.badge.received{background:#eef0f6;color:#4a5578}
+.badge.progress{background:#fdf3dd;color:#9a7412}
+.badge.review{background:#e6effa;color:#215a94}
+.badge.delivered{background:#eaf7ee;color:#2b8a4a}
+
+.progress-track{display:flex;gap:4px;margin:.9rem 0}
+.progress-seg{flex:1;height:5px;border-radius:3px;background:#e9e6dd}
+.progress-seg.done{background:var(--gold)}
+.stage-label{font-size:.72rem;color:var(--muted);display:flex;justify-content:space-between}
+
+.order-meta{display:flex;gap:1.5rem;margin-top:1rem;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.order-meta strong{color:var(--txt)}
+
+.fab{position:fixed;bottom:24px;right:24px;background:var(--gold);color:var(--navy);border:none;width:56px;height:56px;border-radius:50%;font-size:1.6rem;cursor:pointer;box-shadow:0 6px 20px rgba(201,168,76,.45)}
+
+.loading{text-align:center;padding:3rem;color:var(--muted);font-size:.9rem}
+
+@media(max-width:600px){.wrap{padding:2rem 1rem}.card{padding:1.6rem}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><div class="mono">IRI</div> Client Portal</div>
+  <a href="/" class="back" id="backLink">← Back to site</a>
+  <button id="signOutBtn" style="display:none" onclick="handleSignOut()">Sign out</button>
+</div>
+
+<!-- AUTH VIEW -->
+<div class="wrap" id="authWrap">
+  <div class="card">
+    <h1 id="authTitle">Welcome back</h1>
+    <p class="sub" id="authSub">Sign in to track your orders and messages.</p>
+    <div id="authMsg"></div>
+    <form id="authForm" onsubmit="return handleAuthSubmit(event)">
+      <div class="fg" id="nameField" style="display:none">
+        <label for="nameInput">Full name</label>
+        <input type="text" id="nameInput" placeholder="Your name"/>
+      </div>
+      <div class="fg">
+        <label for="emailInput">Email address</label>
+        <input type="email" id="emailInput" placeholder="you@email.com" required/>
+      </div>
+      <div class="fg">
+        <label for="passInput">Password</label>
+        <input type="password" id="passInput" placeholder="••••••••" required minlength="6"/>
+      </div>
+      <button type="submit" class="primary-btn" id="authBtn">Sign in</button>
+    </form>
+    <div class="switch-mode">
+      <span id="switchText">Don't have an account?</span> <a href="#" onclick="return toggleAuthMode()" id="switchLink">Create one</a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div class="wrap dash" id="dashWrap" style="display:none">
+  <div class="dash-head">
+    <h1 id="dashGreeting">Welcome</h1>
+    <p>Here's where things stand with your project.</p>
+  </div>
+  <div id="ordersContainer">
+    <div class="loading">Loading your orders…</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  onAuthStateChanged, signOut, updateProfile
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth.js";
+import {
+  getFirestore, collection, query, where, orderBy, onSnapshot, doc, setDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+// ── YOUR FIREBASE CONFIG ──
+const firebaseConfig = {
+  apiKey: "AIzaSyC1lBUo0ePIOTM1Po-Qv6Js9EB76Xknoqs",
+  authDomain: "iconic-research-institute.firebaseapp.com",
+  projectId: "iconic-research-institute",
+  storageBucket: "iconic-research-institute.firebasestorage.app",
+  messagingSenderId: "860687424498",
+  appId: "1:860687424498:web:21b1b3cec6095e7bba696b",
+  measurementId: "G-X2FQPBGTEV"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let isSignUp = false;
+let unsubscribeOrders = null;
+
+const STAGES = ["Received", "In Progress", "Review", "Delivered"];
+const STAGE_CLASS = ["received", "progress", "review", "delivered"];
+
+window.toggleAuthMode = function () {
+  isSignUp = !isSignUp;
+  document.getElementById('authTitle').textContent = isSignUp ? 'Create your account' : 'Welcome back';
+  document.getElementById('authSub').textContent = isSignUp ? 'Set up your portal access to track orders.' : 'Sign in to track your orders and messages.';
+  document.getElementById('nameField').style.display = isSignUp ? 'block' : 'none';
+  document.getElementById('authBtn').textContent = isSignUp ? 'Create account' : 'Sign in';
+  document.getElementById('switchText').textContent = isSignUp ? 'Already have an account?' : "Don't have an account?";
+  document.getElementById('switchLink').textContent = isSignUp ? 'Sign in' : 'Create one';
+  document.getElementById('authMsg').innerHTML = '';
+  return false;
+};
+
+function showMsg(text, type) {
+  document.getElementById('authMsg').innerHTML = `<div class="msg ${type}">${text}</div>`;
+}
+
+window.handleAuthSubmit = async function (event) {
+  event.preventDefault();
+  const btn = document.getElementById('authBtn');
+  const email = document.getElementById('emailInput').value.trim();
+  const pass = document.getElementById('passInput').value;
+  const name = document.getElementById('nameInput').value.trim();
+
+  btn.disabled = true;
+  btn.textContent = isSignUp ? 'Creating account…' : 'Signing in…';
+
+  try {
+    if (isSignUp) {
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      if (name) await updateProfile(cred.user, { displayName: name });
+      await setDoc(doc(db, "clients", cred.user.uid), {
+        name: name || email.split('@')[0],
+        email,
+        createdAt: serverTimestamp()
+      });
+    } else {
+      await signInWithEmailAndPassword(auth, email, pass);
+    }
+  } catch (err) {
+    showMsg(friendlyError(err.code), 'err');
+    btn.disabled = false;
+    btn.textContent = isSignUp ? 'Create account' : 'Sign in';
+  }
+  return false;
+};
+
+function friendlyError(code) {
+  const map = {
+    'auth/email-already-in-use': "That email's already registered — try signing in instead.",
+    'auth/invalid-email': "That email address doesn't look right.",
+    'auth/weak-password': "Password should be at least 6 characters.",
+    'auth/user-not-found': "No account found with that email.",
+    'auth/wrong-password': "Incorrect password — try again.",
+    'auth/invalid-credential': "Email or password is incorrect."
+  };
+  return map[code] || "Something went wrong — please try again.";
+}
+
+window.handleSignOut = function () {
+  if (unsubscribeOrders) unsubscribeOrders();
+  signOut(auth);
+};
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    document.getElementById('authWrap').style.display = 'none';
+    document.getElementById('dashWrap').style.display = 'block';
+    document.getElementById('signOutBtn').style.display = 'inline-block';
+    document.getElementById('dashGreeting').textContent = `Welcome, ${user.displayName || user.email.split('@')[0]}`;
+    loadOrders(user.uid);
+  } else {
+    document.getElementById('authWrap').style.display = 'block';
+    document.getElementById('dashWrap').style.display = 'none';
+    document.getElementById('signOutBtn').style.display = 'none';
+  }
+});
+
+function loadOrders(uid) {
+  const q = query(collection(db, "orders"), where("clientId", "==", uid), orderBy("createdAt", "desc"));
+  unsubscribeOrders = onSnapshot(q, (snap) => {
+    const container = document.getElementById('ordersContainer');
+    if (snap.empty) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="icon">📋</div>
+          <h3>No orders yet</h3>
+          <p>Once you place an order with us, you'll be able to track its progress right here — from received to delivered.</p>
+          <a href="/#contact" class="primary-btn" style="display:inline-block;width:auto;padding:.7rem 1.6rem">Start a project</a>
+        </div>`;
+      return;
+    }
+    container.innerHTML = '';
+    snap.forEach((docSnap) => {
+      const o = docSnap.data();
+      const stageIndex = STAGES.indexOf(o.stage || "Received");
+      const safeIndex = stageIndex === -1 ? 0 : stageIndex;
+      const segs = STAGES.map((s, i) =>
+        `<div class="progress-seg ${i <= safeIndex ? 'done' : ''}"></div>`
+      ).join('');
+      const deadline = o.deadline ? new Date(o.deadline.seconds ? o.deadline.seconds * 1000 : o.deadline).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '—';
+
+      container.innerHTML += `
+        <div class="order-card">
+          <div class="order-top">
+            <div>
+              <h3>${escapeHtml(o.serviceType || 'Project')}</h3>
+              <div class="oref">Order ref: ${docSnap.id.slice(0,8).toUpperCase()}</div>
+            </div>
+            <span class="badge ${STAGE_CLASS[safeIndex]}">${STAGES[safeIndex]}</span>
+          </div>
+          <div class="progress-track">${segs}</div>
+          <div class="stage-label"><span>Received</span><span>In Progress</span><span>Review</span><span>Delivered</span></div>
+          <div class="order-meta">
+            <div>Deadline: <strong>${deadline}</strong></div>
+            ${o.note ? `<div>Note: <strong>${escapeHtml(o.note)}</strong></div>` : ''}
+          </div>
+        </div>`;
+    });
+  }, (err) => {
+    document.getElementById('ordersContainer').innerHTML = `<div class="msg err">Couldn't load orders right now. Please refresh, or contact us via WhatsApp.</div>`;
+  });
+}
+
+function escapeHtml(str) {
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>

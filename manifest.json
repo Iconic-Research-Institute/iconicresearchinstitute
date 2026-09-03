@@ -1,0 +1,16 @@
+{
+  "name": "Iconic Research Institute",
+  "short_name": "IRI",
+  "description": "Premium academic research, writing, data analysis, and professional consultancy. Port Harcourt, Rivers State, Nigeria.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0B1C3E",
+  "theme_color": "#0B1C3E",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
